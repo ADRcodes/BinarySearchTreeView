@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Previous Trees</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+</head>
+<body class="bg-slate-50 text-slate-900">
+<div class="max-w-4xl mx-auto p-6">
+    <div class="flex items-center justify-between mb-4">
+        <h1 class="text-2xl font-bold">Previous Trees</h1>
+        <a href="/enter-numbers" class="px-3 py-2 rounded bg-slate-200">Back</a>
+    </div>
+
+    <div th:if="${#lists.isEmpty(records)}" class="text-slate-600">
+        No trees yet. Go build one! 🌱
+    </div>
+
+    <div th:each="rec : ${records}" class="bg-white border rounded p-4 mb-4">
+        <div class="text-sm text-slate-600">ID: <span th:text="${rec.id}"></span> •
+            Created: <span th:text="${rec.createdAt}"></span></div>
+        <div class="mt-2">
+            <span class="font-medium">Input:</span>
+            <code class="bg-slate-100 px-1 rounded" th:text="${rec.inputNumbersCsv}"></code>
+        </div>
+        <details class="mt-2">
+            <summary class="cursor-pointer font-medium">BST JSON</summary>
+            <pre th:text="${rec.bstJson}"></pre>
+        </details>
+        <details class="mt-2">
+            <summary class="cursor-pointer font-medium">Balanced BST JSON</summary>
+            <pre th:text="${rec.balancedBstJson}"></pre>
+        </details>
+    </div>
+</div>
+</body>
+</html>
